@@ -919,7 +919,8 @@
 }
 
 .cluster-layer {
-  z-index: 1;
+  z-index: 5;
+  pointer-events: none;
 }
 
 .node-layer {
@@ -934,7 +935,7 @@
   height: 128px;
   translate: -50% -50%;
   border-radius: 50%;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 .cluster-orbit__ring {
@@ -4499,47 +4500,47 @@
 .workspace-breadcrumb small,
 .view-eyebrow,
 .inspector-kicker {
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .workspace-breadcrumb strong {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .workspace-breadcrumb > b,
 .toolbar-segment button,
 .toolbar-select,
 .toolbar-select select {
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .cluster-orbit__header strong {
-  font-size: 9.5px;
+  font-size: 11px;
 }
 
 .cluster-orbit__header small {
-  font-size: 7.5px;
+  font-size: 9px;
 }
 
 .galaxy-node__label strong {
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .galaxy-node__label small,
 .galaxy-legend {
-  font-size: 7px;
+  font-size: 9px;
 }
 
 .confidence-chip,
 .status-fresh {
-  font-size: 7px;
+  font-size: 8px;
 }
 
 .inspector-file-header p,
 .section-heading,
 .focus-card strong,
 .quick-insight strong {
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .path-chip,
@@ -4551,41 +4552,41 @@
 .focus-card small,
 .focus-card > p,
 .quick-insight small {
-  font-size: 7px;
+  font-size: 9px;
 }
 
 .inspector-summary > p {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .insight-callout strong,
 .metadata-grid strong,
 .related-row strong {
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .insight-callout p,
 .workspace-copy {
-  font-size: 7.5px;
+  font-size: 9px;
 }
 
 .workspace-stats span {
-  font-size: 6.5px;
+  font-size: 8px;
 }
 
 .card-heading span {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .card-heading small,
 .organization-list button > span,
 .organization-list button > b,
 .review-list strong {
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .special-view__header p {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .review-list small,
@@ -4594,7 +4595,390 @@
 .version-card__header p,
 .focus-project__copy > p,
 .attention-message {
-  font-size: 7px;
+  font-size: 9px;
+}
+
+.sidebar-section-label {
+  font-size: 9px;
+}
+
+.sidebar-section > button,
+.sidebar-projects > button {
+  height: 34px;
+  font-size: 12px;
+}
+
+.nav-badge,
+.sidebar-projects button small {
+  font-size: 9px;
+}
+
+.sidebar-status strong {
+  font-size: 10px;
+}
+
+.sidebar-status small {
+  font-size: 8.5px;
+}
+
+.list-view th {
+  height: 39px;
+  font-size: 9px;
+}
+
+.list-view tbody tr {
+  height: 54px;
+}
+
+.list-view td {
+  font-size: 10px;
+}
+
+.list-file strong {
+  font-size: 11px;
+}
+
+.list-file small {
+  font-size: 9px;
+}
+
+.project-pill,
+.ai-label,
+.reason-label,
+.attention-label {
+  height: 23px;
+  font-size: 9px;
+}
+
+.ask-scope,
+.ask-bar input {
+  font-size: 10px;
+}
+
+.ask-suggestions button {
+  height: 25px;
+  font-size: 9px;
+}
+
+.galaxy-stage {
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+.cluster-orbit {
+  width: 226px;
+  height: 154px;
+}
+
+.cluster-orbit__ring {
+  border-color: color-mix(in srgb, var(--cluster-color) 20%, transparent);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--cluster-color) 7%, transparent),
+    transparent 69%
+  );
+}
+
+.cluster-orbit__header {
+  min-width: 124px;
+  gap: 9px;
+  padding: 8px 10px;
+  background: rgba(16, 18, 24, 0.92);
+  pointer-events: auto;
+}
+
+.galaxy-node__label {
+  top: calc(100% + 8px);
+}
+
+.galaxy-node__label strong {
+  max-width: 168px;
+  padding: 3px 6px;
+  background: rgba(10, 12, 16, 0.9);
+}
+
+.galaxy-node__label small {
+  max-width: 170px;
+  padding: 3px 6px;
+}
+
+.relationship-line {
+  stroke: rgba(128, 158, 205, 0.25);
+  stroke-width: calc(0.45px + var(--relationship-score) * 0.85px);
+}
+
+.toolbar-icon:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.special-view__header {
+  margin-bottom: 28px;
+}
+
+.download-stat-grid > button,
+.download-storage {
+  min-height: 88px;
+  padding: 14px;
+}
+
+.download-stat-grid strong {
+  font-size: 18px;
+}
+
+.download-stat-grid > * > span:not(.stat-icon) {
+  font-size: 10px;
+}
+
+.download-stat-grid small {
+  font-size: 8px;
+}
+
+.organization-card,
+.downloads-review {
+  min-height: 324px;
+  padding: 18px;
+}
+
+.organization-list {
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.organization-list button {
+  height: 38px;
+}
+
+.review-list button {
+  min-height: 48px;
+}
+
+.review-list small {
+  font-size: 8px;
+}
+
+.primary-soft-button,
+.secondary-button {
+  height: 35px;
+  font-size: 9px;
+}
+
+.safe-banner {
+  min-height: 44px;
+}
+
+.version-card,
+.version-explanation {
+  min-height: 358px;
+  padding: 19px;
+}
+
+.version-card__header > div > span,
+.file-dna-card__top,
+.focus-project__copy > small {
+  font-size: 8px;
+}
+
+.version-card h2 {
+  font-size: 16px;
+}
+
+.version-card__header p {
+  font-size: 9px;
+}
+
+.version-timeline {
+  padding: 15px 0;
+}
+
+.version-timeline button {
+  min-height: 62px;
+}
+
+.version-name strong {
+  font-size: 10px;
+}
+
+.version-name small,
+.version-date {
+  font-size: 8px;
+}
+
+.naming-suggestion {
+  min-height: 62px;
+  padding: 12px;
+}
+
+.naming-suggestion span,
+.naming-suggestion small,
+.naming-suggestion button {
+  font-size: 8px;
+}
+
+.naming-suggestion strong {
+  font-size: 10px;
+}
+
+.version-explanation h3 {
+  font-size: 12px;
+}
+
+.version-explanation li {
+  font-size: 9px;
+}
+
+.project-summary-card__top small,
+.project-facts span,
+.project-structure span,
+.important-files > span,
+.important-files button,
+.project-summary-actions button {
+  font-size: 9px;
+}
+
+.project-summary-card h2 {
+  font-size: 16px;
+}
+
+.project-summary-card > p {
+  font-size: 11px;
+}
+
+.project-facts strong {
+  font-size: 11px;
+}
+
+.project-insight {
+  font-size: 9px;
+}
+
+.answer-card__top > span,
+.memory-search-card__header > div > span {
+  font-size: 9px;
+}
+
+.answer-card h2,
+.memory-search-card h2 {
+  font-size: 17px;
+}
+
+.answer-card > p {
+  font-size: 11px;
+}
+
+.answer-card li,
+.answer-files > span,
+.answer-followup {
+  font-size: 9px;
+}
+
+.memory-results > button {
+  min-height: 68px;
+}
+
+.memory-result-rank,
+.memory-result-copy small,
+.memory-result-copy em {
+  font-size: 9px;
+}
+
+.memory-result-copy strong {
+  font-size: 11px;
+}
+
+.memory-confidence strong {
+  font-size: 10px;
+}
+
+.memory-confidence small {
+  font-size: 8px;
+}
+
+.search-status-card {
+  height: 36px;
+  font-size: 9px;
+}
+
+.duplicate-card-top > div > span,
+.file-facts,
+.duplicate-signals,
+.exact-chip,
+.similar-chip,
+.confidence-score {
+  font-size: 8px;
+}
+
+.duplicate-card-top > div > strong,
+.duplicate-file-pair strong {
+  font-size: 10px;
+}
+
+.duplicate-file-pair small {
+  font-size: 8px;
+}
+
+.focus-project__copy > small,
+.file-stack em,
+.activity-insight p,
+.activity-insight > span {
+  font-size: 8px;
+}
+
+.focus-project__copy > strong {
+  font-size: 17px;
+}
+
+.focus-project__copy > p,
+.activity-insight strong {
+  font-size: 10px;
+}
+
+.attention-file-copy strong {
+  font-size: 10px;
+}
+
+.attention-file-copy small,
+.attention-type {
+  font-size: 8px;
+}
+
+.architecture-canvas > button {
+  width: 150px;
+  min-height: 76px;
+}
+
+.architecture-canvas > button strong {
+  font-size: 11px;
+}
+
+.architecture-canvas > button small,
+.architecture-legend {
+  font-size: 9px;
+}
+
+.welcome-eyebrow {
+  font-size: 9px;
+}
+
+.welcome-content > p,
+.analyzing-card > p {
+  font-size: 13px;
+}
+
+.welcome-primary,
+.welcome-secondary {
+  height: 44px;
+  font-size: 10px;
+}
+
+.welcome-capabilities b {
+  font-size: 10px;
+}
+
+.welcome-capabilities small,
+.welcome-footer,
+.analysis-steps {
+  font-size: 8px;
 }
 
 /* Responsive */

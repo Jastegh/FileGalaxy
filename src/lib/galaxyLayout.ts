@@ -72,14 +72,14 @@ const CENTER_PATTERNS: Record<number, Array<{ x: number; y: number }>> = {
     { x: 830, y: 470 },
   ],
   8: [
-    { x: 145, y: 150 },
-    { x: 385, y: 125 },
-    { x: 635, y: 130 },
-    { x: 860, y: 170 },
-    { x: 160, y: 450 },
-    { x: 400, y: 485 },
-    { x: 650, y: 450 },
-    { x: 860, y: 470 },
+    { x: 145, y: 180 },
+    { x: 385, y: 155 },
+    { x: 635, y: 160 },
+    { x: 860, y: 195 },
+    { x: 160, y: 420 },
+    { x: 400, y: 445 },
+    { x: 650, y: 420 },
+    { x: 860, y: 440 },
   ],
 }
 
@@ -137,10 +137,10 @@ export function computeGalaxyLayout(
       const angle = itemIndex * 2.39996 + stableOffset(label)
       const layer = Math.floor(itemIndex / 7)
       const radialNoise = ((hashCode(item.id) % 19) - 9) * 1.4
-      const radius = items.length === 1 ? 48 : (62 + layer * 46 + radialNoise) * spread
+      const radius = items.length === 1 ? 58 : (78 + layer * 54 + radialNoise) * spread
       const x = clamp(center.x + Math.cos(angle) * radius, 42, 958)
       const y = clamp(center.y + Math.sin(angle) * radius * 0.7, 55, 575)
-      const size = (34 + item.importanceScore * 13) * sizeScale
+      const size = (40 + item.importanceScore * 16) * sizeScale
 
       points.set(item.id, {
         x,

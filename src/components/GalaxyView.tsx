@@ -21,6 +21,7 @@ type GalaxyViewProps = {
   density: Density
   showLabels: boolean
   showRelationships: boolean
+  zoom: number
   searchMatches: SearchMatch[]
   emphasizedIds: Set<string>
   onSelect: (id: string) => void
@@ -39,6 +40,7 @@ export function GalaxyView({
   density,
   showLabels,
   showRelationships,
+  zoom,
   searchMatches,
   emphasizedIds,
   onSelect,
@@ -81,11 +83,16 @@ export function GalaxyView({
       relationship.targetId === hoveredId ||
       relationship.sourceId === selectedId ||
       relationship.targetId === selectedId
-    return showRelationships || isContextual
+    return isContextual || (showRelationships && relationship.score >= 0.82)
   })
 
   return (
-    <div className="galaxy-stage" onClick={onClear} role="presentation">
+    <div
+      className="galaxy-stage"
+      style={{ transform: `scale(${zoom})` }}
+      onClick={onClear}
+      role="presentation"
+    >
       <div className="galaxy-grid" aria-hidden="true" />
       <svg className="relationship-layer" aria-hidden="true">
         {visibleRelationships.map((relationship) => {

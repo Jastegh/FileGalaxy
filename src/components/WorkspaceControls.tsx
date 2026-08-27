@@ -24,12 +24,14 @@ type WorkspaceToolbarProps = {
   density: Density
   showLabels: boolean
   showRelationships: boolean
+  zoom: number
   onBack: () => void
   onViewMode: (mode: ViewMode) => void
   onGroupMode: (mode: GroupMode) => void
   onDensity: (density: Density) => void
   onLabels: () => void
   onRelationships: () => void
+  onZoom: (zoom: number) => void
 }
 
 export function WorkspaceToolbar({
@@ -41,12 +43,14 @@ export function WorkspaceToolbar({
   density,
   showLabels,
   showRelationships,
+  zoom,
   onBack,
   onViewMode,
   onGroupMode,
   onDensity,
   onLabels,
   onRelationships,
+  onZoom,
 }: WorkspaceToolbarProps) {
   return (
     <div className="workspace-toolbar">
@@ -123,9 +127,32 @@ export function WorkspaceToolbar({
           <Tag size={14} />
         </button>
         <span className="toolbar-divider" />
-        <button type="button" className="toolbar-icon" title="Zoom out"><Minus size={13} /></button>
-        <button type="button" className="toolbar-icon" title="Zoom in"><Plus size={13} /></button>
-        <button type="button" className="toolbar-icon" title="Fit to view"><Maximize2 size={13} /></button>
+        <button
+          type="button"
+          className="toolbar-icon"
+          title="Zoom out"
+          disabled={zoom <= 0.8}
+          onClick={() => onZoom(zoom - 0.1)}
+        >
+          <Minus size={13} />
+        </button>
+        <button
+          type="button"
+          className="toolbar-icon"
+          title="Zoom in"
+          disabled={zoom >= 1.25}
+          onClick={() => onZoom(zoom + 0.1)}
+        >
+          <Plus size={13} />
+        </button>
+        <button
+          type="button"
+          className="toolbar-icon"
+          title="Fit to view"
+          onClick={() => onZoom(1)}
+        >
+          <Maximize2 size={13} />
+        </button>
       </div>
     </div>
   )

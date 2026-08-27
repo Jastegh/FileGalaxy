@@ -1,13 +1,4 @@
-import {
-  CircleHelp,
-  Command,
-  Grid2X2,
-  List,
-  Search,
-  SlidersHorizontal,
-  Sparkles,
-  X,
-} from 'lucide-react'
+import { Command, Grid2X2, List, Search, Sparkles, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { SearchMatch, ViewMode } from '../types'
 import { FileGlyph } from './FileGlyph'
@@ -174,12 +165,6 @@ export function TopBar({
             <List size={14} />
           </button>
         </div>
-        <button type="button" className="icon-button" title="View settings">
-          <SlidersHorizontal size={15} />
-        </button>
-        <button type="button" className="icon-button" title="About File Galaxy">
-          <CircleHelp size={15} />
-        </button>
         <span className="avatar" title="Demo workspace">
           FG
         </span>

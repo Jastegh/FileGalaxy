@@ -53,7 +53,8 @@ function App() {
   const [groupMode, setGroupMode] = useState<GroupMode>('Meaning')
   const [density, setDensity] = useState<Density>('Normal')
   const [showLabels, setShowLabels] = useState(true)
-  const [showRelationships, setShowRelationships] = useState(false)
+  const [showRelationships, setShowRelationships] = useState(true)
+  const [zoom, setZoom] = useState(1)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const [activeCluster, setActiveCluster] = useState<string | null>(null)
@@ -340,6 +341,7 @@ function App() {
                 density={density}
                 showLabels={showLabels}
                 showRelationships={showRelationships}
+                zoom={zoom}
                 onBack={() => {
                   setActiveCluster(null)
                   setAnswer(null)
@@ -356,6 +358,9 @@ function App() {
                 onDensity={setDensity}
                 onLabels={() => setShowLabels((current) => !current)}
                 onRelationships={() => setShowRelationships((current) => !current)}
+                onZoom={(nextZoom) =>
+                  setZoom(Math.min(1.25, Math.max(0.8, Number(nextZoom.toFixed(2)))))
+                }
               />
               <div className="workspace-canvas">
                 {viewMode === 'Galaxy' ? (
@@ -369,6 +374,7 @@ function App() {
                     density={density}
                     showLabels={showLabels}
                     showRelationships={showRelationships}
+                    zoom={zoom}
                     searchMatches={searchMatches}
                     emphasizedIds={emphasizedIds}
                     onSelect={setSelectedId}

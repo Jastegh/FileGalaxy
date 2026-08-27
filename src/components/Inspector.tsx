@@ -79,7 +79,7 @@ export function Inspector({
             <span>Inspector</span>
             <span className="confidence-chip">
               <Sparkles size={10} />
-              Understood
+              Indexed
             </span>
           </div>
 
@@ -277,10 +277,10 @@ function WorkspaceInspector({ files, onSelect, onHighlight }: WorkspaceInspector
     .sort((a, b) => b.importanceScore - a.importanceScore)
 
   return (
-    <aside className="inspector inspector--workspace" aria-label="Workspace intelligence">
+    <aside className="inspector inspector--workspace" aria-label="Workspace overview">
       <div className="inspector-inner">
         <div className="inspector-kicker">
-          <span>Workspace intelligence</span>
+          <span>Workspace overview</span>
           <span className="status-fresh">
             <i /> Fresh
           </span>
@@ -290,7 +290,7 @@ function WorkspaceInspector({ files, onSelect, onHighlight }: WorkspaceInspector
           <i />
           <b />
         </div>
-        <h2 className="workspace-title">Your files, understood.</h2>
+        <h2 className="workspace-title">Workspace summary</h2>
         <p className="workspace-copy">
           {projectCounts.size} semantic spaces emerged from project context, content signals, and
           recent activity.
